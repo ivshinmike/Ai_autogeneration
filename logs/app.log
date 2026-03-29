@@ -1,0 +1,895 @@
+2026-03-29 20:51:40 [INFO] main — ==================================================
+2026-03-29 20:51:40 [INFO] main —   AI Client Report Generator — запуск
+2026-03-29 20:51:40 [INFO] main — ==================================================
+2026-03-29 20:54:01 [INFO] main — Выбран тип отчёта: design
+2026-03-29 20:54:01 [INFO] main — Файл не указан — используется встроенный пример диалога.
+2026-03-29 20:54:01 [INFO] main — [1/4] Отправка диалога в ИИ для анализа дизайн-заказа...
+2026-03-29 20:54:01 [DEBUG] ai_processor — OpenAI-клиент создан (base_url=https://openai.api.proxyapi.ru/v1)
+2026-03-29 20:54:01 [INFO] ai_processor — Запрос к модели gpt-4o (дизайн-заказ, 1320 символов)
+2026-03-29 20:54:02 [DEBUG] openai._base_client — Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-7aef7973-2318-48f9-b7a1-f0e0196a0499', 'content': None, 'json_data': {'messages': [{'role': 'system', 'content': 'Ты — аналитик веб-студии, специализирующийся на заказах дизайна сайтов.\nТебе передаётся транскрибация диалога с клиентом, который хочет заказать дизайн сайта.\n\nПроанализируй диалог и верни результат СТРОГО в формате JSON (без markdown-обёрток):\n{\n  "client_name": "Имя клиента (если упомянуто, иначе \'Не указано\')",\n  "project_type": "Тип сайта (лендинг, интернет-магазин, корпоративный, портфолио и т.д.)",\n  "style_preferences": "Стилевые предпочтения клиента (цвета, настроение, референсы)",\n  "key_pages": "Основные страницы/разделы, которые нужны (перечисли через точку с запятой)",\n  "functional_requirements": "Функциональные требования (перечисли через точку с запятой)",\n  "deadlines_and_cost": "Желаемые сроки и бюджет (если не упомянуты — \'Не обсуждалось\')",\n  "image_prompt": "Детальный промпт на АНГЛИЙСКОМ языке для генерации изображения-концепта главной страницы сайта через DALL-E. Опиши layout, цветовую схему, стиль UI, ключевые элементы. Промпт должен начинаться с \'A professional website design mockup...\'",\n  "next_steps": "Рекомендуемые следующие шаги (2-3 пункта через точку с запятой)"\n}\n\nОтвечай ТОЛЬКО валидным JSON. Никакого дополнительного текста.'}, {'role': 'user', 'content': 'Менеджер: Добрый день! Студия «PixelCraft», меня зовут Алексей. Вы оставляли заявку на разработку сайта?\nКлиент: Да, здравствуйте! Меня зовут Елена Смирнова, я владелица кофейни «Brew & Co.».\nМенеджер: Елена, расскажите, какой сайт вам нужен?\nКлиент: Нам нужен лендинг для кофейни. Хотим, чтобы люди могли посмотреть меню, \nузнать адрес и забронировать столик онлайн.\nМенеджер: Отлично! Есть ли предпочтения по стилю?\nКлиент: Да, хочется что-то тёплое, уютное. Основные цвета — коричневый, кремовый, \nможет быть тёмно-зелёный как акцент. Смотрели сайты вроде «Blue Bottle Coffee» — \nнравится их минимализм, но хочется чуть больше уюта и фотографий.\nМенеджер: Понял. Какие разделы должны быть на сайте?\nКлиент: Главная с красивым фото, меню с ценами, раздел «О нас» с историей кофейни, \nконтакты с картой и форма бронирования столика.\nМенеджер: А по функционалу — нужна ли, например, онлайн-оплата или интеграция с соцсетями?\nКлиент: Оплата не нужна, но хотим виджет Инстаграма с нашими фото и кнопки соцсетей. \nИ ещё чтобы сайт хорошо выглядел на телефоне.\nМенеджер: Конечно, адаптивность обязательна. Какие сроки и бюджет вы рассматриваете?\nКлиент: Бюджет — до 80 тысяч рублей. Хотели бы получить готовый сайт через 3 недели.\nМенеджер: Хорошо, Елена, это реалистичные рамки. Подготовим коммерческое предложение сегодня!'}], 'model': 'gpt-4o', 'max_tokens': 1500, 'temperature': 0.3}}
+2026-03-29 20:54:02 [DEBUG] openai._base_client — Sending HTTP Request: POST https://openai.api.proxyapi.ru/v1/chat/completions
+2026-03-29 20:54:02 [DEBUG] httpcore.connection — connect_tcp.started host='openai.api.proxyapi.ru' port=443 local_address=None timeout=5.0 socket_options=None
+2026-03-29 20:54:02 [DEBUG] httpcore.connection — connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000028B52212E10>
+2026-03-29 20:54:02 [DEBUG] httpcore.connection — start_tls.started ssl_context=<ssl.SSLContext object at 0x0000028B5165A570> server_hostname='openai.api.proxyapi.ru' timeout=5.0
+2026-03-29 20:54:02 [DEBUG] httpcore.connection — start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000028B52212DD0>
+2026-03-29 20:54:02 [DEBUG] httpcore.http11 — send_request_headers.started request=<Request [b'POST']>
+2026-03-29 20:54:02 [DEBUG] httpcore.http11 — send_request_headers.complete
+2026-03-29 20:54:02 [DEBUG] httpcore.http11 — send_request_body.started request=<Request [b'POST']>
+2026-03-29 20:54:02 [DEBUG] httpcore.http11 — send_request_body.complete
+2026-03-29 20:54:02 [DEBUG] httpcore.http11 — receive_response_headers.started request=<Request [b'POST']>
+2026-03-29 20:54:05 [DEBUG] httpcore.http11 — receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'date', b'Sun, 29 Mar 2026 17:54:02 GMT'), (b'server', b'ycalb'), (b'content-length', b'2582'), (b'content-type', b'application/json'), (b'x-litellm-call-id', b'18c75df8-79c1-4b69-8be9-737eb36696fc'), (b'x-litellm-model-id', b'30a2fca71eca5973b222aadccac87c673d1fe48a5568f64f8aa3acd9a1c85209'), (b'x-litellm-model-api-base', b'http://api.proxyapi.internal:8080/openai/v1'), (b'x-litellm-version', b'1.73.0'), (b'x-litellm-response-cost', b'0.005477500000000001'), (b'x-litellm-key-spend', b'0.0'), (b'x-litellm-response-duration-ms', b'3357.1710000000003'), (b'x-litellm-overhead-duration-ms', b'1.986'), (b'llm_provider-date', b'Sun, 29 Mar 2026 17:54:02 GMT'), (b'llm_provider-server', b'ycalb'), (b'llm_provider-content-type', b'application/json'), (b'llm_provider-content-length', b'2592'), (b'x-litellm-model-group', b'gpt-4o'), (b'x-litellm-attempted-retries', b'0'), (b'x-litellm-attempted-fallbacks', b'0')])
+2026-03-29 20:54:05 [INFO] httpx — HTTP Request: POST https://openai.api.proxyapi.ru/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-29 20:54:05 [DEBUG] httpcore.http11 — receive_response_body.started request=<Request [b'POST']>
+2026-03-29 20:54:05 [DEBUG] httpcore.http11 — receive_response_body.complete
+2026-03-29 20:54:05 [DEBUG] httpcore.http11 — response_closed.started
+2026-03-29 20:54:05 [DEBUG] httpcore.http11 — response_closed.complete
+2026-03-29 20:54:05 [DEBUG] openai._base_client — HTTP Response: POST https://openai.api.proxyapi.ru/v1/chat/completions "200 OK" Headers({'date': 'Sun, 29 Mar 2026 17:54:02 GMT', 'server': 'ycalb', 'content-length': '2582', 'content-type': 'application/json', 'x-litellm-call-id': '18c75df8-79c1-4b69-8be9-737eb36696fc', 'x-litellm-model-id': '30a2fca71eca5973b222aadccac87c673d1fe48a5568f64f8aa3acd9a1c85209', 'x-litellm-model-api-base': 'http://api.proxyapi.internal:8080/openai/v1', 'x-litellm-version': '1.73.0', 'x-litellm-response-cost': '0.005477500000000001', 'x-litellm-key-spend': '0.0', 'x-litellm-response-duration-ms': '3357.1710000000003', 'x-litellm-overhead-duration-ms': '1.986', 'llm_provider-date': 'Sun, 29 Mar 2026 17:54:02 GMT', 'llm_provider-server': 'ycalb', 'llm_provider-content-type': 'application/json', 'llm_provider-content-length': '2592', 'x-litellm-model-group': 'gpt-4o', 'x-litellm-attempted-retries': '0', 'x-litellm-attempted-fallbacks': '0'})
+2026-03-29 20:54:05 [DEBUG] openai._base_client — request_id: None
+2026-03-29 20:54:05 [DEBUG] ai_processor — Сырой ответ модели (дизайн):
+{
+  "client_name": "Елена Смирнова",
+  "project_type": "Лендинг",
+  "style_preferences": "Тёплый и уютный стиль; основные цвета — коричневый, кремовый, тёмно-зелёный как акцент; минимализм с добавлением уюта и фотографий; референс — сайт 'Blue Bottle Coffee'.",
+  "key_pages": "Главная с красивым фото; меню с ценами; раздел 'О нас' с историей кофейни; контакты с картой; форма бронирования столика.",
+  "functional_requirements": "Виджет Инстаграма с фото; кнопки соцсетей; адаптивность для мобильных устройств.",
+  "deadlines_and_cost": "Бюджет — до 80 тысяч рублей; срок — 3 недели.",
+  "image_prompt": "A professional website design mockup for a cozy coffee shop landing page. The layout includes a large hero image at the top showcasing a warm and inviting coffee shop interior, followed by sections for the menu with prices, an 'About Us' story with text and images, and a contact section with a map and reservation form. The color scheme features warm brown tones, creamy beige, and dark green accents. The UI style is minimalistic yet cozy, with clean typography and soft rounded edges. Key elements include a prominent navigation bar, Instagram photo widget, and social media buttons. Designed to be fully responsive for mobile and desktop.",
+  "next_steps": "Подготовить коммерческое предложение и отправить клиенту; создать прототип главной страницы для согласования; уточнить детали по контенту и фотографиям для сайта."
+}
+2026-03-29 20:54:05 [INFO] ai_processor — Токены — prompt: 763, completion: 357, total: 1120
+2026-03-29 20:54:05 [INFO] ai_processor — Анализ дизайн-заказа завершён успешно
+2026-03-29 20:54:05 [INFO] main — [2/4] Анализ завершён. Результат:
+2026-03-29 20:54:05 [INFO] main —   client_name: Елена Смирнова
+2026-03-29 20:54:05 [INFO] main —   project_type: Лендинг
+2026-03-29 20:54:05 [INFO] main —   style_preferences: Тёплый и уютный стиль; основные цвета — коричневый, кремовый, тёмно-зелёный как акцент; минимализм с добавлением уюта и фотографий; референс — сайт 'Blue Bottle Coffee'.
+2026-03-29 20:54:05 [INFO] main —   key_pages: Главная с красивым фото; меню с ценами; раздел 'О нас' с историей кофейни; контакты с картой; форма бронирования столика.
+2026-03-29 20:54:05 [INFO] main —   functional_requirements: Виджет Инстаграма с фото; кнопки соцсетей; адаптивность для мобильных устройств.
+2026-03-29 20:54:05 [INFO] main —   deadlines_and_cost: Бюджет — до 80 тысяч рублей; срок — 3 недели.
+2026-03-29 20:54:05 [INFO] main —   image_prompt: A professional website design mockup for a cozy coffee shop landing page. The layout includes a large hero image at the top showcasing a warm and inviting coffee shop interior, followed by sections for the menu with prices, an 'About Us' story with text and images, and a contact section with a map and reservation form. The color scheme features warm brown tones, creamy beige, and dark green accents. The UI style is minimalistic yet cozy, with clean typography and soft rounded edges. Key elements include a prominent navigation bar, Instagram photo widget, and social media buttons. Designed to be fully responsive for mobile and desktop.
+2026-03-29 20:54:05 [INFO] main —   next_steps: Подготовить коммерческое предложение и отправить клиенту; создать прототип главной страницы для согласования; уточнить детали по контенту и фотографиям для сайта.
+2026-03-29 20:54:05 [INFO] main — [3/4] Генерация концепт-изображения через DALL-E...
+2026-03-29 20:54:05 [INFO] image_generator — Генерация изображения моделью dall-e-3
+2026-03-29 20:54:05 [DEBUG] image_generator — Промпт для генерации:
+A professional website design mockup for a cozy coffee shop landing page. The layout includes a large hero image at the top showcasing a warm and inviting coffee shop interior, followed by sections for the menu with prices, an 'About Us' story with text and images, and a contact section with a map and reservation form. The color scheme features warm brown tones, creamy beige, and dark green accents. The UI style is minimalistic yet cozy, with clean typography and soft rounded edges. Key elements include a prominent navigation bar, Instagram photo widget, and social media buttons. Designed to be fully responsive for mobile and desktop.
+2026-03-29 20:54:05 [DEBUG] openai._base_client — Request options: {'method': 'post', 'url': '/images/generations', 'files': None, 'idempotency_key': 'stainless-python-retry-172a0a9c-c8c3-4d0e-8a8c-d95315cbd1bf', 'content': None, 'json_data': {'prompt': "A professional website design mockup for a cozy coffee shop landing page. The layout includes a large hero image at the top showcasing a warm and inviting coffee shop interior, followed by sections for the menu with prices, an 'About Us' story with text and images, and a contact section with a map and reservation form. The color scheme features warm brown tones, creamy beige, and dark green accents. The UI style is minimalistic yet cozy, with clean typography and soft rounded edges. Key elements include a prominent navigation bar, Instagram photo widget, and social media buttons. Designed to be fully responsive for mobile and desktop.", 'model': 'dall-e-3', 'n': 1, 'response_format': 'b64_json', 'size': '1024x1024'}}
+2026-03-29 20:54:05 [DEBUG] openai._base_client — Sending HTTP Request: POST https://openai.api.proxyapi.ru/v1/images/generations
+2026-03-29 20:54:05 [DEBUG] httpcore.connection — connect_tcp.started host='openai.api.proxyapi.ru' port=443 local_address=None timeout=5.0 socket_options=None
+2026-03-29 20:54:05 [DEBUG] httpcore.connection — connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000028B52253E90>
+2026-03-29 20:54:05 [DEBUG] httpcore.connection — start_tls.started ssl_context=<ssl.SSLContext object at 0x0000028B5214ECC0> server_hostname='openai.api.proxyapi.ru' timeout=5.0
+2026-03-29 20:54:05 [DEBUG] httpcore.connection — start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000028B52253E50>
+2026-03-29 20:54:05 [DEBUG] httpcore.http11 — send_request_headers.started request=<Request [b'POST']>
+2026-03-29 20:54:05 [DEBUG] httpcore.http11 — send_request_headers.complete
+2026-03-29 20:54:05 [DEBUG] httpcore.http11 — send_request_body.started request=<Request [b'POST']>
+2026-03-29 20:54:05 [DEBUG] httpcore.http11 — send_request_body.complete
+2026-03-29 20:54:05 [DEBUG] httpcore.http11 — receive_response_headers.started request=<Request [b'POST']>
+2026-03-29 20:54:32 [DEBUG] httpcore.http11 — receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'date', b'Sun, 29 Mar 2026 17:54:06 GMT'), (b'server', b'ycalb'), (b'content-length', b'2032402'), (b'content-type', b'application/json'), (b'x-litellm-call-id', b'86adfb29-a641-4aea-abde-5005991dc17c'), (b'x-litellm-model-id', b'30a2fca71eca5973b222aadccac87c673d1fe48a5568f64f8aa3acd9a1c85209'), (b'x-litellm-model-api-base', b'http://api.proxyapi.internal:8080/openai/v1'), (b'x-litellm-version', b'1.73.0'), (b'x-litellm-response-cost', b'0.0399999238144'), (b'x-litellm-key-spend', b'0.0')])
+2026-03-29 20:54:32 [INFO] httpx — HTTP Request: POST https://openai.api.proxyapi.ru/v1/images/generations "HTTP/1.1 200 OK"
+2026-03-29 20:54:32 [DEBUG] httpcore.http11 — receive_response_body.started request=<Request [b'POST']>
+2026-03-29 20:54:32 [DEBUG] httpcore.http11 — receive_response_body.complete
+2026-03-29 20:54:32 [DEBUG] httpcore.http11 — response_closed.started
+2026-03-29 20:54:32 [DEBUG] httpcore.http11 — response_closed.complete
+2026-03-29 20:54:32 [DEBUG] openai._base_client — HTTP Response: POST https://openai.api.proxyapi.ru/v1/images/generations "200 OK" Headers({'date': 'Sun, 29 Mar 2026 17:54:06 GMT', 'server': 'ycalb', 'content-length': '2032402', 'content-type': 'application/json', 'x-litellm-call-id': '86adfb29-a641-4aea-abde-5005991dc17c', 'x-litellm-model-id': '30a2fca71eca5973b222aadccac87c673d1fe48a5568f64f8aa3acd9a1c85209', 'x-litellm-model-api-base': 'http://api.proxyapi.internal:8080/openai/v1', 'x-litellm-version': '1.73.0', 'x-litellm-response-cost': '0.0399999238144', 'x-litellm-key-spend': '0.0'})
+2026-03-29 20:54:32 [DEBUG] openai._base_client — request_id: None
+2026-03-29 20:54:32 [INFO] image_generator — DALL-E уточнил промпт: Design a professional website interface mockup for a cozy coffee shop landing page. The design should be comprised of a large, inviting image of the coffee shop's warm interior in the hero spot at the top, sections for the menu complete with pricing, a rich 'About Us' narrative enhaced with a blend of text and picture media, and a contact section inclusive of a detailed map and a formatted reservation form. The chosen aesthetic should lean on an embrace of warm brown hues, creamy beige, and contrasting dark green accents. The overall design style should feel cozy yet minimalistic, employing clean typography with gentle rounded edges. Key features should carry a clear and user-friendly navigation bar, an embedded Instagram photo widget, and accessiblity to several social media platforms via well-placed buttons. Prepared with responsiveness for both mobile and desktop viewing in mind.
+2026-03-29 20:54:32 [INFO] image_generator — Изображение сохранено: D:\Ai_autogeneration\reports\images\design_2026-03-29_20-54-32.png (1487.8 КБ)
+2026-03-29 20:54:32 [INFO] main — Изображение готово: D:\Ai_autogeneration\reports\images\design_2026-03-29_20-54-32.png
+2026-03-29 20:54:32 [INFO] main — [4/4] Генерация PDF-отчёта...
+2026-03-29 20:54:32 [DEBUG] pdf_generator — HTML-шаблон 'design_report_template.html' отрендерен (6767 символов)
+2026-03-29 20:54:32 [INFO] pdf_generator — Генерация PDF: design_report_2026-03-29_20-54.pdf
+2026-03-29 20:54:32 [WARNING] weasyprint — Ignored `box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1)` at 108:13, unknown property.
+2026-03-29 20:54:32 [DEBUG] httpcore.connection — close.started
+2026-03-29 20:54:32 [DEBUG] httpcore.connection — close.complete
+2026-03-29 20:54:32 [ERROR] weasyprint — Failed to load image at 'file://D:%5CAi_autogeneration%5Creports%5Cimages%5Cdesign_2026-03-29_20-54-32.png': URLError: <urlopen error [WinError 3] Системе не удается найти указанный путь: ''>
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'maxp' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'maxp' table
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to load 'maxp'
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'maxp'
+2026-03-29 20:54:32 [INFO] fontTools.subset — maxp pruned
+2026-03-29 20:54:32 [INFO] fontTools.subset — LTSH dropped
+2026-03-29 20:54:32 [INFO] fontTools.subset — VDMX dropped
+2026-03-29 20:54:32 [INFO] fontTools.subset — hdmx dropped
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'cmap' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'cmap' table
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to load 'cmap'
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'cmap'
+2026-03-29 20:54:32 [INFO] fontTools.subset — cmap pruned
+2026-03-29 20:54:32 [INFO] fontTools.subset — fpgm dropped
+2026-03-29 20:54:32 [INFO] fontTools.subset — prep dropped
+2026-03-29 20:54:32 [INFO] fontTools.subset — cvt  dropped
+2026-03-29 20:54:32 [INFO] fontTools.subset — kern dropped
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'post' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'post' table
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to load 'post'
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'post'
+2026-03-29 20:54:32 [INFO] fontTools.subset — post pruned
+2026-03-29 20:54:32 [INFO] fontTools.subset — GPOS dropped
+2026-03-29 20:54:32 [INFO] fontTools.subset — GSUB dropped
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'glyf' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'glyf' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'loca' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'loca' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'head' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'head' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'cmap' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'cmap' table
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.012s to load 'glyf'
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'glyf'
+2026-03-29 20:54:32 [INFO] fontTools.subset — glyf pruned
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.002s to close glyph list over 'cmap'
+2026-03-29 20:54:32 [INFO] fontTools.subset — Added gid0 to subset
+2026-03-29 20:54:32 [INFO] fontTools.subset — Closing glyph list over 'glyf': 52 glyphs before
+2026-03-29 20:54:32 [INFO] fontTools.subset — Glyph names: ['.notdef', 'five', 'four', 'one', 'parenleft', 'parenright', 'slash', 'space', 'three', 'two', 'uni0410', 'uni0411', 'uni0412', 'uni0413', 'uni0414', 'uni0415', 'uni0416', 'uni0417', 'uni0418', 'uni0419', 'uni041A', 'uni041B', 'uni041D', 'uni041E', 'uni041F', 'uni0420', 'uni0421', 'uni0422', 'uni0423', 'uni0424', 'uni0426', 'uni0427', 'uni0428', 'uni0429', 'uni042B', 'uni042C', 'uni042E', 'uni042F', 'uni0430', 'uni0434', 'uni0437', 'uni0438', 'uni0439', 'uni043A', 'uni043D', 'uni043E', 'uni043F', 'uni0441', 'uni0442', 'uni0443', 'uni0447', 'uni0451']
+2026-03-29 20:54:32 [INFO] fontTools.subset — Glyph IDs:   [0, 3, 11, 12, 18, 20, 21, 22, 23, 24, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 500, 501, 502, 503, 504, 505, 506, 507, 509, 510, 511, 512, 514, 515, 517, 518, 519, 523, 526, 527, 528, 529, 532, 533, 534, 536, 537, 538, 542, 551]
+2026-03-29 20:54:32 [INFO] fontTools.subset — Closed glyph list over 'glyf': 69 glyphs after
+2026-03-29 20:54:32 [INFO] fontTools.subset — Glyph names: ['.notdef', 'A', 'B', 'C', 'E', 'H', 'K', 'O', 'P', 'Pi', 'T', 'a', 'c', 'dieresis', 'e', 'five', 'four', 'glyph01997', 'o', 'one', 'parenleft', 'parenright', 'slash', 'space', 'three', 'two', 'uni0410', 'uni0411', 'uni0412', 'uni0413', 'uni0414', 'uni0415', 'uni0416', 'uni0417', 'uni0418', 'uni0419', 'uni041A', 'uni041B', 'uni041D', 'uni041E', 'uni041F', 'uni0420', 'uni0421', 'uni0422', 'uni0423', 'uni0424', 'uni0426', 'uni0427', 'uni0428', 'uni0429', 'uni042B', 'uni042C', 'uni042E', 'uni042F', 'uni0430', 'uni0434', 'uni0437', 'uni0438', 'uni0439', 'uni043A', 'uni043D', 'uni043E', 'uni043F', 'uni0441', 'uni0442', 'uni0443', 'uni0447', 'uni0451', 'y']
+2026-03-29 20:54:32 [INFO] fontTools.subset — Glyph IDs:   [0, 3, 11, 12, 18, 20, 21, 22, 23, 24, 36, 37, 38, 40, 43, 46, 50, 51, 55, 68, 70, 72, 82, 92, 143, 437, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 500, 501, 502, 503, 504, 505, 506, 507, 509, 510, 511, 512, 514, 515, 517, 518, 519, 523, 526, 527, 528, 529, 532, 533, 534, 536, 537, 538, 542, 551, 1997]
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.001s to close glyph list over 'glyf'
+2026-03-29 20:54:32 [INFO] fontTools.subset — Retaining 69 glyphs
+2026-03-29 20:54:32 [INFO] fontTools.subset — head subsetting not needed
+2026-03-29 20:54:32 [INFO] fontTools.subset — hhea subsetting not needed
+2026-03-29 20:54:32 [INFO] fontTools.subset — maxp subsetting not needed
+2026-03-29 20:54:32 [INFO] fontTools.subset — OS/2 subsetting not needed
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'hmtx' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'hmtx' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'hhea' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'hhea' table
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.001s to subset 'hmtx'
+2026-03-29 20:54:32 [INFO] fontTools.subset — hmtx subsetted
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to subset 'cmap'
+2026-03-29 20:54:32 [INFO] fontTools.subset — cmap subsetted
+2026-03-29 20:54:32 [INFO] fontTools.subset — loca subsetting not needed
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to subset 'post'
+2026-03-29 20:54:32 [INFO] fontTools.subset — post subsetted
+2026-03-29 20:54:32 [INFO] fontTools.subset — gasp subsetting not needed
+2026-03-29 20:54:32 [INFO] fontTools.subset — MERG NOT subset; don't know how to subset
+2026-03-29 20:54:32 [INFO] fontTools.subset — meta NOT subset; don't know how to subset
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'GDEF' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'GDEF' table
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.001s to subset 'GDEF'
+2026-03-29 20:54:32 [INFO] fontTools.subset — GDEF subsetted
+2026-03-29 20:54:32 [INFO] fontTools.subset — name subsetting not needed
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.001s to subset 'glyf'
+2026-03-29 20:54:32 [INFO] fontTools.subset — glyf subsetted
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to subset GlyphOrder
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'head'
+2026-03-29 20:54:32 [INFO] fontTools.subset — head pruned
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'OS/2' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'OS/2' table
+2026-03-29 20:54:32 [INFO] fontTools.subset — OS/2 Unicode ranges pruned: [0, 9, 63]
+2026-03-29 20:54:32 [INFO] fontTools.subset — OS/2 CodePage ranges pruned: [2]
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'glyf'
+2026-03-29 20:54:32 [INFO] fontTools.subset — glyf pruned
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'GDEF'
+2026-03-29 20:54:32 [INFO] fontTools.subset — GDEF pruned
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'name' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'name' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'gasp' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'gasp' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'MERG' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'MERG' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'meta' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'meta' table
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.001s to prune 'name'
+2026-03-29 20:54:32 [INFO] fontTools.subset — name pruned
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Compiling 'glyf' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Writing 'glyf' table to disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Compiling 'maxp' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Writing 'maxp' table to disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Compiling 'loca' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Writing 'loca' table to disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Compiling 'head' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Writing 'head' table to disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Compiling 'hmtx' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Writing 'hmtx' table to disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Compiling 'hhea' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Writing 'hhea' table to disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Compiling 'OS/2' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Writing 'OS/2' table to disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Compiling 'cmap' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Writing 'cmap' table to disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Compiling 'name' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Writing 'name' table to disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Compiling 'post' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Writing 'post' table to disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Compiling 'gasp' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Writing 'gasp' table to disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Compiling 'GDEF' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Writing 'GDEF' table to disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Compiling 'MERG' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Writing 'MERG' table to disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Compiling 'meta' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Writing 'meta' table to disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'maxp' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'maxp' table
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to load 'maxp'
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'maxp'
+2026-03-29 20:54:32 [INFO] fontTools.subset — maxp pruned
+2026-03-29 20:54:32 [INFO] fontTools.subset — LTSH dropped
+2026-03-29 20:54:32 [INFO] fontTools.subset — VDMX dropped
+2026-03-29 20:54:32 [INFO] fontTools.subset — hdmx dropped
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'cmap' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'cmap' table
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to load 'cmap'
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'cmap'
+2026-03-29 20:54:32 [INFO] fontTools.subset — cmap pruned
+2026-03-29 20:54:32 [INFO] fontTools.subset — fpgm dropped
+2026-03-29 20:54:32 [INFO] fontTools.subset — prep dropped
+2026-03-29 20:54:32 [INFO] fontTools.subset — cvt  dropped
+2026-03-29 20:54:32 [INFO] fontTools.subset — kern dropped
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'post' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'post' table
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to load 'post'
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'post'
+2026-03-29 20:54:32 [INFO] fontTools.subset — post pruned
+2026-03-29 20:54:32 [INFO] fontTools.subset — GPOS dropped
+2026-03-29 20:54:32 [INFO] fontTools.subset — GSUB dropped
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'glyf' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'glyf' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'loca' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'loca' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'head' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'head' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'cmap' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'cmap' table
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.008s to load 'glyf'
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'glyf'
+2026-03-29 20:54:32 [INFO] fontTools.subset — glyf pruned
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.001s to close glyph list over 'cmap'
+2026-03-29 20:54:32 [INFO] fontTools.subset — Added gid0 to subset
+2026-03-29 20:54:32 [INFO] fontTools.subset — Closing glyph list over 'glyf': 74 glyphs before
+2026-03-29 20:54:32 [INFO] fontTools.subset — Glyph names: ['.notdef', 'A', 'B', 'C', 'G', 'I', 'R', 'a', 'colon', 'comma', 'e', 'eight', 'emdash', 'f', 'five', 'four', 'hyphen', 'i', 'l', 'n', 'nine', 'o', 'p', 'period', 'quotesingle', 'r', 'semicolon', 'six', 'space', 't', 'three', 'two', 'u', 'uni0411', 'uni0412', 'uni0413', 'uni0415', 'uni0418', 'uni041A', 'uni041B', 'uni041E', 'uni041F', 'uni0421', 'uni0422', 'uni0430', 'uni0431', 'uni0432', 'uni0433', 'uni0434', 'uni0435', 'uni0436', 'uni0437', 'uni0438', 'uni0439', 'uni043A', 'uni043B', 'uni043C', 'uni043D', 'uni043E', 'uni043F', 'uni0440', 'uni0441', 'uni0442', 'uni0443', 'uni0444', 'uni0445', 'uni0446', 'uni0447', 'uni044B', 'uni044C', 'uni044E', 'uni044F', 'uni0451', 'zero']
+2026-03-29 20:54:32 [INFO] fontTools.subset — Glyph IDs:   [0, 3, 10, 15, 16, 17, 19, 21, 22, 23, 24, 25, 27, 28, 29, 30, 36, 37, 38, 42, 44, 53, 68, 72, 73, 76, 79, 81, 82, 83, 85, 87, 88, 179, 488, 489, 490, 492, 495, 497, 498, 501, 502, 504, 505, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 542, 546, 547, 549, 550, 551]
+2026-03-29 20:54:32 [INFO] fontTools.subset — Closed glyph list over 'glyf': 86 glyphs after
+2026-03-29 20:54:32 [INFO] fontTools.subset — Glyph names: ['.notdef', 'A', 'B', 'C', 'E', 'G', 'Gamma', 'I', 'K', 'O', 'Pi', 'R', 'T', 'a', 'c', 'colon', 'comma', 'dieresis', 'e', 'eight', 'emdash', 'f', 'five', 'four', 'glyph01997', 'hyphen', 'i', 'kgreenlandic', 'l', 'n', 'nine', 'o', 'p', 'period', 'quotesingle', 'r', 'semicolon', 'six', 'space', 't', 'three', 'two', 'u', 'uni0411', 'uni0412', 'uni0413', 'uni0415', 'uni0418', 'uni041A', 'uni041B', 'uni041E', 'uni041F', 'uni0421', 'uni0422', 'uni0430', 'uni0431', 'uni0432', 'uni0433', 'uni0434', 'uni0435', 'uni0436', 'uni0437', 'uni0438', 'uni0439', 'uni043A', 'uni043B', 'uni043C', 'uni043D', 'uni043E', 'uni043F', 'uni0440', 'uni0441', 'uni0442', 'uni0443', 'uni0444', 'uni0445', 'uni0446', 'uni0447', 'uni044B', 'uni044C', 'uni044E', 'uni044F', 'uni0451', 'x', 'y', 'zero']
+2026-03-29 20:54:32 [INFO] fontTools.subset — Glyph IDs:   [0, 3, 10, 15, 16, 17, 19, 21, 22, 23, 24, 25, 27, 28, 29, 30, 36, 37, 38, 40, 42, 44, 46, 50, 53, 55, 68, 70, 72, 73, 76, 79, 81, 82, 83, 85, 87, 88, 91, 92, 143, 179, 300, 359, 437, 488, 489, 490, 492, 495, 497, 498, 501, 502, 504, 505, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 542, 546, 547, 549, 550, 551, 1997]
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.001s to close glyph list over 'glyf'
+2026-03-29 20:54:32 [INFO] fontTools.subset — Retaining 86 glyphs
+2026-03-29 20:54:32 [INFO] fontTools.subset — head subsetting not needed
+2026-03-29 20:54:32 [INFO] fontTools.subset — hhea subsetting not needed
+2026-03-29 20:54:32 [INFO] fontTools.subset — maxp subsetting not needed
+2026-03-29 20:54:32 [INFO] fontTools.subset — OS/2 subsetting not needed
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'hmtx' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'hmtx' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'hhea' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'hhea' table
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.002s to subset 'hmtx'
+2026-03-29 20:54:32 [INFO] fontTools.subset — hmtx subsetted
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to subset 'cmap'
+2026-03-29 20:54:32 [INFO] fontTools.subset — cmap subsetted
+2026-03-29 20:54:32 [INFO] fontTools.subset — loca subsetting not needed
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to subset 'post'
+2026-03-29 20:54:32 [INFO] fontTools.subset — post subsetted
+2026-03-29 20:54:32 [INFO] fontTools.subset — gasp subsetting not needed
+2026-03-29 20:54:32 [INFO] fontTools.subset — MERG NOT subset; don't know how to subset
+2026-03-29 20:54:32 [INFO] fontTools.subset — meta NOT subset; don't know how to subset
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'GDEF' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'GDEF' table
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.001s to subset 'GDEF'
+2026-03-29 20:54:32 [INFO] fontTools.subset — GDEF subsetted
+2026-03-29 20:54:32 [INFO] fontTools.subset — name subsetting not needed
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.001s to subset 'glyf'
+2026-03-29 20:54:32 [INFO] fontTools.subset — glyf subsetted
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to subset GlyphOrder
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'head'
+2026-03-29 20:54:32 [INFO] fontTools.subset — head pruned
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'OS/2' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'OS/2' table
+2026-03-29 20:54:32 [INFO] fontTools.subset — OS/2 Unicode ranges pruned: [0, 9, 31]
+2026-03-29 20:54:32 [INFO] fontTools.subset — OS/2 CodePage ranges pruned: [2]
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'glyf'
+2026-03-29 20:54:32 [INFO] fontTools.subset — glyf pruned
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'GDEF'
+2026-03-29 20:54:32 [INFO] fontTools.subset — GDEF pruned
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'name' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'name' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'gasp' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'gasp' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'MERG' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'MERG' table
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Reading 'meta' table from disk
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'meta' table
+2026-03-29 20:54:32 [DEBUG] fontTools.subset.timer — Took 0.001s to prune 'name'
+2026-03-29 20:54:32 [INFO] fontTools.subset — name pruned
+2026-03-29 20:54:32 [DEBUG] fontTools.ttLib.ttFont — Compiling 'glyf' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'glyf' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'maxp' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'maxp' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'loca' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'loca' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'head' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'head' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'hmtx' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'hmtx' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'hhea' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'hhea' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'OS/2' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'OS/2' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'cmap' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'cmap' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'name' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'name' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'post' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'post' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'gasp' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'gasp' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'GDEF' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'GDEF' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'MERG' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'MERG' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'meta' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'meta' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Reading 'maxp' table from disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'maxp' table
+2026-03-29 20:54:33 [DEBUG] fontTools.subset.timer — Took 0.000s to load 'maxp'
+2026-03-29 20:54:33 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'maxp'
+2026-03-29 20:54:33 [INFO] fontTools.subset — maxp pruned
+2026-03-29 20:54:33 [INFO] fontTools.subset — LTSH dropped
+2026-03-29 20:54:33 [INFO] fontTools.subset — VDMX dropped
+2026-03-29 20:54:33 [INFO] fontTools.subset — hdmx dropped
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Reading 'cmap' table from disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'cmap' table
+2026-03-29 20:54:33 [DEBUG] fontTools.subset.timer — Took 0.000s to load 'cmap'
+2026-03-29 20:54:33 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'cmap'
+2026-03-29 20:54:33 [INFO] fontTools.subset — cmap pruned
+2026-03-29 20:54:33 [INFO] fontTools.subset — fpgm dropped
+2026-03-29 20:54:33 [INFO] fontTools.subset — prep dropped
+2026-03-29 20:54:33 [INFO] fontTools.subset — cvt  dropped
+2026-03-29 20:54:33 [INFO] fontTools.subset — kern dropped
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Reading 'post' table from disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'post' table
+2026-03-29 20:54:33 [DEBUG] fontTools.subset.timer — Took 0.000s to load 'post'
+2026-03-29 20:54:33 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'post'
+2026-03-29 20:54:33 [INFO] fontTools.subset — post pruned
+2026-03-29 20:54:33 [INFO] fontTools.subset — GPOS dropped
+2026-03-29 20:54:33 [INFO] fontTools.subset — GSUB dropped
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Reading 'glyf' table from disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'glyf' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Reading 'loca' table from disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'loca' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Reading 'head' table from disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'head' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Reading 'cmap' table from disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'cmap' table
+2026-03-29 20:54:33 [DEBUG] httpcore.connection — close.started
+2026-03-29 20:54:33 [DEBUG] httpcore.connection — close.complete
+2026-03-29 20:54:33 [DEBUG] fontTools.subset.timer — Took 0.031s to load 'glyf'
+2026-03-29 20:54:33 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'glyf'
+2026-03-29 20:54:33 [INFO] fontTools.subset — glyf pruned
+2026-03-29 20:54:33 [DEBUG] fontTools.subset.timer — Took 0.001s to close glyph list over 'cmap'
+2026-03-29 20:54:33 [INFO] fontTools.subset — Added gid0 to subset
+2026-03-29 20:54:33 [INFO] fontTools.subset — Closing glyph list over 'glyf': 42 glyphs before
+2026-03-29 20:54:33 [INFO] fontTools.subset — Glyph names: ['.notdef', 'A', 'D', 'I', 'K', 'T', 'U', 'a', 'b', 'c', 'colon', 'comma', 'd', 'e', 'f', 'g', 'h', 'i', 'k', 'l', 'm', 'n', 'o', 'p', 'period', 'quotesingle', 'r', 's', 'space', 't', 'u', 'uni041F', 'uni043C', 'uni043E', 'uni043F', 'uni0440', 'uni0442', 'v', 'w', 'x', 'y', 'z']
+2026-03-29 20:54:33 [INFO] fontTools.subset — Glyph IDs:   [0, 3, 10, 15, 17, 29, 36, 39, 44, 46, 55, 56, 68, 69, 70, 71, 72, 73, 74, 75, 76, 78, 79, 80, 81, 82, 83, 85, 86, 87, 88, 89, 90, 91, 92, 93, 502, 531, 533, 534, 535, 537]
+2026-03-29 20:54:33 [INFO] fontTools.subset — Closed glyph list over 'glyf': 42 glyphs after
+2026-03-29 20:54:33 [INFO] fontTools.subset — Glyph names: ['.notdef', 'A', 'D', 'I', 'K', 'T', 'U', 'a', 'b', 'c', 'colon', 'comma', 'd', 'e', 'f', 'g', 'h', 'i', 'k', 'l', 'm', 'n', 'o', 'p', 'period', 'quotesingle', 'r', 's', 'space', 't', 'u', 'uni041F', 'uni043C', 'uni043E', 'uni043F', 'uni0440', 'uni0442', 'v', 'w', 'x', 'y', 'z']
+2026-03-29 20:54:33 [INFO] fontTools.subset — Glyph IDs:   [0, 3, 10, 15, 17, 29, 36, 39, 44, 46, 55, 56, 68, 69, 70, 71, 72, 73, 74, 75, 76, 78, 79, 80, 81, 82, 83, 85, 86, 87, 88, 89, 90, 91, 92, 93, 502, 531, 533, 534, 535, 537]
+2026-03-29 20:54:33 [DEBUG] fontTools.subset.timer — Took 0.001s to close glyph list over 'glyf'
+2026-03-29 20:54:33 [INFO] fontTools.subset — Retaining 42 glyphs
+2026-03-29 20:54:33 [INFO] fontTools.subset — head subsetting not needed
+2026-03-29 20:54:33 [INFO] fontTools.subset — hhea subsetting not needed
+2026-03-29 20:54:33 [INFO] fontTools.subset — maxp subsetting not needed
+2026-03-29 20:54:33 [INFO] fontTools.subset — OS/2 subsetting not needed
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Reading 'hmtx' table from disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'hmtx' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Reading 'hhea' table from disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'hhea' table
+2026-03-29 20:54:33 [DEBUG] fontTools.subset.timer — Took 0.001s to subset 'hmtx'
+2026-03-29 20:54:33 [INFO] fontTools.subset — hmtx subsetted
+2026-03-29 20:54:33 [DEBUG] fontTools.subset.timer — Took 0.000s to subset 'cmap'
+2026-03-29 20:54:33 [INFO] fontTools.subset — cmap subsetted
+2026-03-29 20:54:33 [INFO] fontTools.subset — loca subsetting not needed
+2026-03-29 20:54:33 [DEBUG] fontTools.subset.timer — Took 0.000s to subset 'post'
+2026-03-29 20:54:33 [INFO] fontTools.subset — post subsetted
+2026-03-29 20:54:33 [INFO] fontTools.subset — gasp subsetting not needed
+2026-03-29 20:54:33 [INFO] fontTools.subset — MERG NOT subset; don't know how to subset
+2026-03-29 20:54:33 [INFO] fontTools.subset — meta NOT subset; don't know how to subset
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Reading 'GDEF' table from disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'GDEF' table
+2026-03-29 20:54:33 [DEBUG] fontTools.subset.timer — Took 0.001s to subset 'GDEF'
+2026-03-29 20:54:33 [INFO] fontTools.subset — GDEF subsetted
+2026-03-29 20:54:33 [INFO] fontTools.subset — name subsetting not needed
+2026-03-29 20:54:33 [DEBUG] fontTools.subset.timer — Took 0.000s to subset 'glyf'
+2026-03-29 20:54:33 [INFO] fontTools.subset — glyf subsetted
+2026-03-29 20:54:33 [DEBUG] fontTools.subset.timer — Took 0.000s to subset GlyphOrder
+2026-03-29 20:54:33 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'head'
+2026-03-29 20:54:33 [INFO] fontTools.subset — head pruned
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Reading 'OS/2' table from disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'OS/2' table
+2026-03-29 20:54:33 [INFO] fontTools.subset — OS/2 Unicode ranges pruned: [0, 9]
+2026-03-29 20:54:33 [INFO] fontTools.subset — OS/2 CodePage ranges pruned: [0]
+2026-03-29 20:54:33 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'glyf'
+2026-03-29 20:54:33 [INFO] fontTools.subset — glyf pruned
+2026-03-29 20:54:33 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'GDEF'
+2026-03-29 20:54:33 [INFO] fontTools.subset — GDEF pruned
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Reading 'name' table from disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'name' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Reading 'gasp' table from disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'gasp' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Reading 'MERG' table from disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'MERG' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Reading 'meta' table from disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'meta' table
+2026-03-29 20:54:33 [DEBUG] fontTools.subset.timer — Took 0.001s to prune 'name'
+2026-03-29 20:54:33 [INFO] fontTools.subset — name pruned
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'glyf' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'glyf' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'maxp' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'maxp' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'loca' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'loca' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'head' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'head' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'hmtx' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'hmtx' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'hhea' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'hhea' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'OS/2' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'OS/2' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'cmap' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'cmap' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'name' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'name' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'post' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'post' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'gasp' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'gasp' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'GDEF' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'GDEF' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'MERG' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'MERG' table to disk
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Compiling 'meta' table
+2026-03-29 20:54:33 [DEBUG] fontTools.ttLib.ttFont — Writing 'meta' table to disk
+2026-03-29 20:54:33 [INFO] pdf_generator — PDF сохранён: D:\Ai_autogeneration\reports\design_report_2026-03-29_20-54.pdf (23.9 КБ)
+2026-03-29 20:54:33 [INFO] main — Дизайн-отчёт успешно создан: D:\Ai_autogeneration\reports\design_report_2026-03-29_20-54.pdf
+2026-03-29 21:01:12 [INFO] main — ==================================================
+2026-03-29 21:01:12 [INFO] main —   AI Client Report Generator — запуск
+2026-03-29 21:01:12 [INFO] main — ==================================================
+2026-03-29 21:01:24 [INFO] main — Выбран тип отчёта: design
+2026-03-29 21:01:24 [INFO] main — Файл не указан — используется встроенный пример диалога.
+2026-03-29 21:01:37 [INFO] main — Выбран пример диалога #1
+2026-03-29 21:01:37 [INFO] main — [1/4] Отправка диалога в ИИ для анализа дизайн-заказа...
+2026-03-29 21:01:37 [DEBUG] ai_processor — OpenAI-клиент создан (base_url=https://openai.api.proxyapi.ru/v1)
+2026-03-29 21:01:38 [INFO] ai_processor — Запрос к модели gpt-4o (дизайн-заказ, 1320 символов)
+2026-03-29 21:01:38 [DEBUG] openai._base_client — Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-fa714e4a-d8e4-4770-81ab-3ef626f4a965', 'content': None, 'json_data': {'messages': [{'role': 'system', 'content': 'Ты — аналитик веб-студии, специализирующийся на заказах дизайна сайтов.\nТебе передаётся транскрибация диалога с клиентом, который хочет заказать дизайн сайта.\n\nПроанализируй диалог и верни результат СТРОГО в формате JSON (без markdown-обёрток):\n{\n  "client_name": "Имя клиента (если упомянуто, иначе \'Не указано\')",\n  "project_type": "Тип сайта (лендинг, интернет-магазин, корпоративный, портфолио и т.д.)",\n  "style_preferences": "Стилевые предпочтения клиента (цвета, настроение, референсы)",\n  "key_pages": "Основные страницы/разделы, которые нужны (перечисли через точку с запятой)",\n  "functional_requirements": "Функциональные требования (перечисли через точку с запятой)",\n  "deadlines_and_cost": "Желаемые сроки и бюджет (если не упомянуты — \'Не обсуждалось\')",\n  "image_prompt": "Детальный промпт на АНГЛИЙСКОМ языке для генерации изображения-концепта главной страницы сайта через DALL-E. Опиши layout, цветовую схему, стиль UI, ключевые элементы. Промпт должен начинаться с \'A professional website design mockup...\'",\n  "next_steps": "Рекомендуемые следующие шаги (2-3 пункта через точку с запятой)"\n}\n\nОтвечай ТОЛЬКО валидным JSON. Никакого дополнительного текста.'}, {'role': 'user', 'content': 'Менеджер: Добрый день! Студия «PixelCraft», меня зовут Алексей. Вы оставляли заявку на разработку сайта?\nКлиент: Да, здравствуйте! Меня зовут Елена Смирнова, я владелица кофейни «Brew & Co.».\nМенеджер: Елена, расскажите, какой сайт вам нужен?\nКлиент: Нам нужен лендинг для кофейни. Хотим, чтобы люди могли посмотреть меню, \nузнать адрес и забронировать столик онлайн.\nМенеджер: Отлично! Есть ли предпочтения по стилю?\nКлиент: Да, хочется что-то тёплое, уютное. Основные цвета — коричневый, кремовый, \nможет быть тёмно-зелёный как акцент. Смотрели сайты вроде «Blue Bottle Coffee» — \nнравится их минимализм, но хочется чуть больше уюта и фотографий.\nМенеджер: Понял. Какие разделы должны быть на сайте?\nКлиент: Главная с красивым фото, меню с ценами, раздел «О нас» с историей кофейни, \nконтакты с картой и форма бронирования столика.\nМенеджер: А по функционалу — нужна ли, например, онлайн-оплата или интеграция с соцсетями?\nКлиент: Оплата не нужна, но хотим виджет Инстаграма с нашими фото и кнопки соцсетей. \nИ ещё чтобы сайт хорошо выглядел на телефоне.\nМенеджер: Конечно, адаптивность обязательна. Какие сроки и бюджет вы рассматриваете?\nКлиент: Бюджет — до 80 тысяч рублей. Хотели бы получить готовый сайт через 3 недели.\nМенеджер: Хорошо, Елена, это реалистичные рамки. Подготовим коммерческое предложение сегодня!'}], 'model': 'gpt-4o', 'max_tokens': 1500, 'temperature': 0.3}}
+2026-03-29 21:01:38 [DEBUG] openai._base_client — Sending HTTP Request: POST https://openai.api.proxyapi.ru/v1/chat/completions
+2026-03-29 21:01:38 [DEBUG] httpcore.connection — connect_tcp.started host='openai.api.proxyapi.ru' port=443 local_address=None timeout=5.0 socket_options=None
+2026-03-29 21:01:38 [DEBUG] httpcore.connection — connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000001FFA5F2B4D0>
+2026-03-29 21:01:38 [DEBUG] httpcore.connection — start_tls.started ssl_context=<ssl.SSLContext object at 0x000001FFA536A8D0> server_hostname='openai.api.proxyapi.ru' timeout=5.0
+2026-03-29 21:01:38 [DEBUG] httpcore.connection — start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000001FFA5F19410>
+2026-03-29 21:01:38 [DEBUG] httpcore.http11 — send_request_headers.started request=<Request [b'POST']>
+2026-03-29 21:01:38 [DEBUG] httpcore.http11 — send_request_headers.complete
+2026-03-29 21:01:38 [DEBUG] httpcore.http11 — send_request_body.started request=<Request [b'POST']>
+2026-03-29 21:01:38 [DEBUG] httpcore.http11 — send_request_body.complete
+2026-03-29 21:01:38 [DEBUG] httpcore.http11 — receive_response_headers.started request=<Request [b'POST']>
+2026-03-29 21:01:40 [DEBUG] httpcore.http11 — receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'date', b'Sun, 29 Mar 2026 18:01:38 GMT'), (b'server', b'ycalb'), (b'content-length', b'2581'), (b'content-type', b'application/json'), (b'x-litellm-call-id', b'0034d9b9-9131-48ce-902a-ba39758bd73b'), (b'x-litellm-model-id', b'30a2fca71eca5973b222aadccac87c673d1fe48a5568f64f8aa3acd9a1c85209'), (b'x-litellm-model-api-base', b'http://api.proxyapi.internal:8080/openai/v1'), (b'x-litellm-version', b'1.73.0'), (b'x-litellm-response-cost', b'0.0054175000000000004'), (b'x-litellm-key-spend', b'0.0'), (b'x-litellm-response-duration-ms', b'2280.696'), (b'x-litellm-overhead-duration-ms', b'1.849'), (b'llm_provider-date', b'Sun, 29 Mar 2026 18:01:38 GMT'), (b'llm_provider-server', b'ycalb'), (b'llm_provider-content-type', b'application/json'), (b'llm_provider-content-length', b'2591'), (b'x-litellm-model-group', b'gpt-4o'), (b'x-litellm-attempted-retries', b'0'), (b'x-litellm-attempted-fallbacks', b'0')])
+2026-03-29 21:01:40 [INFO] httpx — HTTP Request: POST https://openai.api.proxyapi.ru/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-29 21:01:40 [DEBUG] httpcore.http11 — receive_response_body.started request=<Request [b'POST']>
+2026-03-29 21:01:40 [DEBUG] httpcore.http11 — receive_response_body.complete
+2026-03-29 21:01:40 [DEBUG] httpcore.http11 — response_closed.started
+2026-03-29 21:01:40 [DEBUG] httpcore.http11 — response_closed.complete
+2026-03-29 21:01:40 [DEBUG] openai._base_client — HTTP Response: POST https://openai.api.proxyapi.ru/v1/chat/completions "200 OK" Headers({'date': 'Sun, 29 Mar 2026 18:01:38 GMT', 'server': 'ycalb', 'content-length': '2581', 'content-type': 'application/json', 'x-litellm-call-id': '0034d9b9-9131-48ce-902a-ba39758bd73b', 'x-litellm-model-id': '30a2fca71eca5973b222aadccac87c673d1fe48a5568f64f8aa3acd9a1c85209', 'x-litellm-model-api-base': 'http://api.proxyapi.internal:8080/openai/v1', 'x-litellm-version': '1.73.0', 'x-litellm-response-cost': '0.0054175000000000004', 'x-litellm-key-spend': '0.0', 'x-litellm-response-duration-ms': '2280.696', 'x-litellm-overhead-duration-ms': '1.849', 'llm_provider-date': 'Sun, 29 Mar 2026 18:01:38 GMT', 'llm_provider-server': 'ycalb', 'llm_provider-content-type': 'application/json', 'llm_provider-content-length': '2591', 'x-litellm-model-group': 'gpt-4o', 'x-litellm-attempted-retries': '0', 'x-litellm-attempted-fallbacks': '0'})
+2026-03-29 21:01:40 [DEBUG] openai._base_client — request_id: None
+2026-03-29 21:01:40 [DEBUG] ai_processor — Сырой ответ модели (дизайн):
+{
+  "client_name": "Елена Смирнова",
+  "project_type": "Лендинг",
+  "style_preferences": "Тёплый и уютный стиль; основные цвета — коричневый, кремовый, тёмно-зелёный как акцент; минимализм с добавлением уюта и фотографий; референс — сайт «Blue Bottle Coffee».",
+  "key_pages": "Главная с красивым фото; меню с ценами; раздел «О нас» с историей кофейни; контакты с картой; форма бронирования столика.",
+  "functional_requirements": "Виджет Инстаграма с фото; кнопки соцсетей; адаптивность для мобильных устройств.",
+  "deadlines_and_cost": "Бюджет — до 80 тысяч рублей; сроки — 3 недели.",
+  "image_prompt": "A professional website design mockup for a cozy coffee shop landing page. The layout includes a large hero image at the top with warm, inviting tones of brown, cream, and dark green accents. The UI style is minimalistic yet cozy, featuring clean typography and soft edges. Key elements include a navigation bar, a featured menu section with item photos and prices, an 'About Us' section with a story and images, a contact section with a map and reservation form, and an Instagram widget displaying recent photos. The design should be responsive and optimized for mobile devices.",
+  "next_steps": "Подготовить коммерческое предложение с учётом требований клиента; разработать прототип главной страницы для согласования; уточнить детали по контенту и фотографиям, которые предоставит клиент."
+}
+2026-03-29 21:01:40 [INFO] ai_processor — Токены — prompt: 763, completion: 351, total: 1114
+2026-03-29 21:01:40 [INFO] ai_processor — Анализ дизайн-заказа завершён успешно
+2026-03-29 21:01:40 [INFO] main — [2/4] Анализ завершён. Результат:
+2026-03-29 21:01:40 [INFO] main —   client_name: Елена Смирнова
+2026-03-29 21:01:40 [INFO] main —   project_type: Лендинг
+2026-03-29 21:01:40 [INFO] main —   style_preferences: Тёплый и уютный стиль; основные цвета — коричневый, кремовый, тёмно-зелёный как акцент; минимализм с добавлением уюта и фотографий; референс — сайт «Blue Bottle Coffee».
+2026-03-29 21:01:40 [INFO] main —   key_pages: Главная с красивым фото; меню с ценами; раздел «О нас» с историей кофейни; контакты с картой; форма бронирования столика.
+2026-03-29 21:01:40 [INFO] main —   functional_requirements: Виджет Инстаграма с фото; кнопки соцсетей; адаптивность для мобильных устройств.
+2026-03-29 21:01:40 [INFO] main —   deadlines_and_cost: Бюджет — до 80 тысяч рублей; сроки — 3 недели.
+2026-03-29 21:01:40 [INFO] main —   image_prompt: A professional website design mockup for a cozy coffee shop landing page. The layout includes a large hero image at the top with warm, inviting tones of brown, cream, and dark green accents. The UI style is minimalistic yet cozy, featuring clean typography and soft edges. Key elements include a navigation bar, a featured menu section with item photos and prices, an 'About Us' section with a story and images, a contact section with a map and reservation form, and an Instagram widget displaying recent photos. The design should be responsive and optimized for mobile devices.
+2026-03-29 21:01:40 [INFO] main —   next_steps: Подготовить коммерческое предложение с учётом требований клиента; разработать прототип главной страницы для согласования; уточнить детали по контенту и фотографиям, которые предоставит клиент.
+2026-03-29 21:01:40 [INFO] main — [3/4] Генерация концепт-изображения через DALL-E...
+2026-03-29 21:01:40 [INFO] image_generator — Генерация изображения моделью dall-e-3
+2026-03-29 21:01:40 [DEBUG] image_generator — Промпт для генерации:
+A professional website design mockup for a cozy coffee shop landing page. The layout includes a large hero image at the top with warm, inviting tones of brown, cream, and dark green accents. The UI style is minimalistic yet cozy, featuring clean typography and soft edges. Key elements include a navigation bar, a featured menu section with item photos and prices, an 'About Us' section with a story and images, a contact section with a map and reservation form, and an Instagram widget displaying recent photos. The design should be responsive and optimized for mobile devices.
+2026-03-29 21:01:40 [DEBUG] openai._base_client — Request options: {'method': 'post', 'url': '/images/generations', 'files': None, 'idempotency_key': 'stainless-python-retry-76bb3618-afee-4b34-b5ea-038a87c8e6c4', 'content': None, 'json_data': {'prompt': "A professional website design mockup for a cozy coffee shop landing page. The layout includes a large hero image at the top with warm, inviting tones of brown, cream, and dark green accents. The UI style is minimalistic yet cozy, featuring clean typography and soft edges. Key elements include a navigation bar, a featured menu section with item photos and prices, an 'About Us' section with a story and images, a contact section with a map and reservation form, and an Instagram widget displaying recent photos. The design should be responsive and optimized for mobile devices.", 'model': 'dall-e-3', 'n': 1, 'response_format': 'b64_json', 'size': '1024x1024'}}
+2026-03-29 21:01:40 [DEBUG] openai._base_client — Sending HTTP Request: POST https://openai.api.proxyapi.ru/v1/images/generations
+2026-03-29 21:01:40 [DEBUG] httpcore.connection — connect_tcp.started host='openai.api.proxyapi.ru' port=443 local_address=None timeout=5.0 socket_options=None
+2026-03-29 21:01:40 [DEBUG] httpcore.connection — connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000001FFA5F74450>
+2026-03-29 21:01:40 [DEBUG] httpcore.connection — start_tls.started ssl_context=<ssl.SSLContext object at 0x000001FFA5E63020> server_hostname='openai.api.proxyapi.ru' timeout=5.0
+2026-03-29 21:01:40 [DEBUG] httpcore.connection — start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000001FFA5F74410>
+2026-03-29 21:01:40 [DEBUG] httpcore.http11 — send_request_headers.started request=<Request [b'POST']>
+2026-03-29 21:01:40 [DEBUG] httpcore.http11 — send_request_headers.complete
+2026-03-29 21:01:40 [DEBUG] httpcore.http11 — send_request_body.started request=<Request [b'POST']>
+2026-03-29 21:01:40 [DEBUG] httpcore.http11 — send_request_body.complete
+2026-03-29 21:01:40 [DEBUG] httpcore.http11 — receive_response_headers.started request=<Request [b'POST']>
+2026-03-29 21:01:54 [DEBUG] httpcore.http11 — receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'date', b'Sun, 29 Mar 2026 18:01:41 GMT'), (b'server', b'ycalb'), (b'content-length', b'1566894'), (b'content-type', b'application/json'), (b'x-litellm-call-id', b'019e8fab-5fbd-4b65-85b4-68277fbd0be5'), (b'x-litellm-model-id', b'30a2fca71eca5973b222aadccac87c673d1fe48a5568f64f8aa3acd9a1c85209'), (b'x-litellm-model-api-base', b'http://api.proxyapi.internal:8080/openai/v1'), (b'x-litellm-version', b'1.73.0'), (b'x-litellm-response-cost', b'0.0399999238144'), (b'x-litellm-key-spend', b'0.0')])
+2026-03-29 21:01:54 [INFO] httpx — HTTP Request: POST https://openai.api.proxyapi.ru/v1/images/generations "HTTP/1.1 200 OK"
+2026-03-29 21:01:54 [DEBUG] httpcore.http11 — receive_response_body.started request=<Request [b'POST']>
+2026-03-29 21:01:55 [DEBUG] httpcore.http11 — receive_response_body.complete
+2026-03-29 21:01:55 [DEBUG] httpcore.http11 — response_closed.started
+2026-03-29 21:01:55 [DEBUG] httpcore.http11 — response_closed.complete
+2026-03-29 21:01:55 [DEBUG] openai._base_client — HTTP Response: POST https://openai.api.proxyapi.ru/v1/images/generations "200 OK" Headers({'date': 'Sun, 29 Mar 2026 18:01:41 GMT', 'server': 'ycalb', 'content-length': '1566894', 'content-type': 'application/json', 'x-litellm-call-id': '019e8fab-5fbd-4b65-85b4-68277fbd0be5', 'x-litellm-model-id': '30a2fca71eca5973b222aadccac87c673d1fe48a5568f64f8aa3acd9a1c85209', 'x-litellm-model-api-base': 'http://api.proxyapi.internal:8080/openai/v1', 'x-litellm-version': '1.73.0', 'x-litellm-response-cost': '0.0399999238144', 'x-litellm-key-spend': '0.0'})
+2026-03-29 21:01:55 [DEBUG] openai._base_client — request_id: None
+2026-03-29 21:01:55 [INFO] image_generator — DALL-E уточнил промпт: Generate an inviting and professional website interface design for a coffee shop's landing page. This should be minimalistic and cozy, incorporating colors of brown, cream, and dark green. The layout includes a large header image that exudes warmth, a navigation bar, featured menu items with their pictures and prices, an 'About Us' segment that tells the shop's story through text and visuals, a contact section with a reservation form and a map, and a widget that shows recent Instagram posts. The design must be responsive and mobile-friendly.
+2026-03-29 21:01:55 [INFO] image_generator — Изображение сохранено: D:\Ai_autogeneration\reports\images\design_2026-03-29_21-01-55.png (1147.1 КБ)
+2026-03-29 21:01:55 [INFO] main — Изображение готово: D:\Ai_autogeneration\reports\images\design_2026-03-29_21-01-55.png
+2026-03-29 21:01:55 [INFO] main — [4/4] Генерация PDF-отчёта...
+2026-03-29 21:01:55 [DEBUG] pdf_generator — Изображение закодировано в base64 (1566176 символов)
+2026-03-29 21:01:55 [DEBUG] pdf_generator — HTML-шаблон 'design_report_template.html' отрендерен (1572859 символов)
+2026-03-29 21:01:55 [INFO] pdf_generator — Генерация PDF: design_report_2026-03-29_21-01.pdf
+2026-03-29 21:01:55 [WARNING] weasyprint — Ignored `box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1)` at 108:13, unknown property.
+2026-03-29 21:01:55 [DEBUG] httpcore.connection — close.started
+2026-03-29 21:01:55 [DEBUG] httpcore.connection — close.complete
+2026-03-29 21:01:55 [DEBUG] PIL.PngImagePlugin — STREAM b'IHDR' 16 13
+2026-03-29 21:01:55 [DEBUG] PIL.PngImagePlugin — STREAM b'caBX' 41 14088
+2026-03-29 21:01:55 [DEBUG] PIL.PngImagePlugin — b'caBX' 41 14088 (unknown)
+2026-03-29 21:01:55 [DEBUG] PIL.PngImagePlugin — STREAM b'IDAT' 14141 65536
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'maxp' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'maxp' table
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to load 'maxp'
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'maxp'
+2026-03-29 21:01:55 [INFO] fontTools.subset — maxp pruned
+2026-03-29 21:01:55 [INFO] fontTools.subset — LTSH dropped
+2026-03-29 21:01:55 [INFO] fontTools.subset — VDMX dropped
+2026-03-29 21:01:55 [INFO] fontTools.subset — hdmx dropped
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'cmap' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'cmap' table
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to load 'cmap'
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'cmap'
+2026-03-29 21:01:55 [INFO] fontTools.subset — cmap pruned
+2026-03-29 21:01:55 [INFO] fontTools.subset — fpgm dropped
+2026-03-29 21:01:55 [INFO] fontTools.subset — prep dropped
+2026-03-29 21:01:55 [INFO] fontTools.subset — cvt  dropped
+2026-03-29 21:01:55 [INFO] fontTools.subset — kern dropped
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'post' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'post' table
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to load 'post'
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'post'
+2026-03-29 21:01:55 [INFO] fontTools.subset — post pruned
+2026-03-29 21:01:55 [INFO] fontTools.subset — GPOS dropped
+2026-03-29 21:01:55 [INFO] fontTools.subset — GSUB dropped
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'glyf' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'glyf' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'loca' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'loca' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'head' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'head' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'cmap' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'cmap' table
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.012s to load 'glyf'
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'glyf'
+2026-03-29 21:01:55 [INFO] fontTools.subset — glyf pruned
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.001s to close glyph list over 'cmap'
+2026-03-29 21:01:55 [INFO] fontTools.subset — Added gid0 to subset
+2026-03-29 21:01:55 [INFO] fontTools.subset — Closing glyph list over 'glyf': 52 glyphs before
+2026-03-29 21:01:55 [INFO] fontTools.subset — Glyph names: ['.notdef', 'five', 'four', 'one', 'parenleft', 'parenright', 'slash', 'space', 'three', 'two', 'uni0410', 'uni0411', 'uni0412', 'uni0413', 'uni0414', 'uni0415', 'uni0416', 'uni0417', 'uni0418', 'uni0419', 'uni041A', 'uni041B', 'uni041D', 'uni041E', 'uni041F', 'uni0420', 'uni0421', 'uni0422', 'uni0423', 'uni0424', 'uni0426', 'uni0427', 'uni0428', 'uni0429', 'uni042B', 'uni042C', 'uni042E', 'uni042F', 'uni0430', 'uni0434', 'uni0437', 'uni0438', 'uni0439', 'uni043A', 'uni043D', 'uni043E', 'uni043F', 'uni0441', 'uni0442', 'uni0443', 'uni0447', 'uni0451']
+2026-03-29 21:01:55 [INFO] fontTools.subset — Glyph IDs:   [0, 3, 11, 12, 18, 20, 21, 22, 23, 24, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 500, 501, 502, 503, 504, 505, 506, 507, 509, 510, 511, 512, 514, 515, 517, 518, 519, 523, 526, 527, 528, 529, 532, 533, 534, 536, 537, 538, 542, 551]
+2026-03-29 21:01:55 [INFO] fontTools.subset — Closed glyph list over 'glyf': 69 glyphs after
+2026-03-29 21:01:55 [INFO] fontTools.subset — Glyph names: ['.notdef', 'A', 'B', 'C', 'E', 'H', 'K', 'O', 'P', 'Pi', 'T', 'a', 'c', 'dieresis', 'e', 'five', 'four', 'glyph01997', 'o', 'one', 'parenleft', 'parenright', 'slash', 'space', 'three', 'two', 'uni0410', 'uni0411', 'uni0412', 'uni0413', 'uni0414', 'uni0415', 'uni0416', 'uni0417', 'uni0418', 'uni0419', 'uni041A', 'uni041B', 'uni041D', 'uni041E', 'uni041F', 'uni0420', 'uni0421', 'uni0422', 'uni0423', 'uni0424', 'uni0426', 'uni0427', 'uni0428', 'uni0429', 'uni042B', 'uni042C', 'uni042E', 'uni042F', 'uni0430', 'uni0434', 'uni0437', 'uni0438', 'uni0439', 'uni043A', 'uni043D', 'uni043E', 'uni043F', 'uni0441', 'uni0442', 'uni0443', 'uni0447', 'uni0451', 'y']
+2026-03-29 21:01:55 [INFO] fontTools.subset — Glyph IDs:   [0, 3, 11, 12, 18, 20, 21, 22, 23, 24, 36, 37, 38, 40, 43, 46, 50, 51, 55, 68, 70, 72, 82, 92, 143, 437, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 500, 501, 502, 503, 504, 505, 506, 507, 509, 510, 511, 512, 514, 515, 517, 518, 519, 523, 526, 527, 528, 529, 532, 533, 534, 536, 537, 538, 542, 551, 1997]
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.001s to close glyph list over 'glyf'
+2026-03-29 21:01:55 [INFO] fontTools.subset — Retaining 69 glyphs
+2026-03-29 21:01:55 [INFO] fontTools.subset — head subsetting not needed
+2026-03-29 21:01:55 [INFO] fontTools.subset — hhea subsetting not needed
+2026-03-29 21:01:55 [INFO] fontTools.subset — maxp subsetting not needed
+2026-03-29 21:01:55 [INFO] fontTools.subset — OS/2 subsetting not needed
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'hmtx' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'hmtx' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'hhea' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'hhea' table
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.002s to subset 'hmtx'
+2026-03-29 21:01:55 [INFO] fontTools.subset — hmtx subsetted
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to subset 'cmap'
+2026-03-29 21:01:55 [INFO] fontTools.subset — cmap subsetted
+2026-03-29 21:01:55 [INFO] fontTools.subset — loca subsetting not needed
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to subset 'post'
+2026-03-29 21:01:55 [INFO] fontTools.subset — post subsetted
+2026-03-29 21:01:55 [INFO] fontTools.subset — gasp subsetting not needed
+2026-03-29 21:01:55 [INFO] fontTools.subset — MERG NOT subset; don't know how to subset
+2026-03-29 21:01:55 [INFO] fontTools.subset — meta NOT subset; don't know how to subset
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'GDEF' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'GDEF' table
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.001s to subset 'GDEF'
+2026-03-29 21:01:55 [INFO] fontTools.subset — GDEF subsetted
+2026-03-29 21:01:55 [INFO] fontTools.subset — name subsetting not needed
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.001s to subset 'glyf'
+2026-03-29 21:01:55 [INFO] fontTools.subset — glyf subsetted
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to subset GlyphOrder
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'head'
+2026-03-29 21:01:55 [INFO] fontTools.subset — head pruned
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'OS/2' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'OS/2' table
+2026-03-29 21:01:55 [INFO] fontTools.subset — OS/2 Unicode ranges pruned: [0, 9, 63]
+2026-03-29 21:01:55 [INFO] fontTools.subset — OS/2 CodePage ranges pruned: [2]
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'glyf'
+2026-03-29 21:01:55 [INFO] fontTools.subset — glyf pruned
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'GDEF'
+2026-03-29 21:01:55 [INFO] fontTools.subset — GDEF pruned
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'name' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'name' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'gasp' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'gasp' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'MERG' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'MERG' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'meta' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'meta' table
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.001s to prune 'name'
+2026-03-29 21:01:55 [INFO] fontTools.subset — name pruned
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'glyf' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'glyf' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'maxp' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'maxp' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'loca' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'loca' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'head' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'head' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'hmtx' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'hmtx' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'hhea' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'hhea' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'OS/2' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'OS/2' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'cmap' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'cmap' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'name' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'name' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'post' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'post' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'gasp' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'gasp' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'GDEF' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'GDEF' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'MERG' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'MERG' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'meta' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'meta' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'maxp' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'maxp' table
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to load 'maxp'
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'maxp'
+2026-03-29 21:01:55 [INFO] fontTools.subset — maxp pruned
+2026-03-29 21:01:55 [INFO] fontTools.subset — LTSH dropped
+2026-03-29 21:01:55 [INFO] fontTools.subset — VDMX dropped
+2026-03-29 21:01:55 [INFO] fontTools.subset — hdmx dropped
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'cmap' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'cmap' table
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to load 'cmap'
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'cmap'
+2026-03-29 21:01:55 [INFO] fontTools.subset — cmap pruned
+2026-03-29 21:01:55 [INFO] fontTools.subset — fpgm dropped
+2026-03-29 21:01:55 [INFO] fontTools.subset — prep dropped
+2026-03-29 21:01:55 [INFO] fontTools.subset — cvt  dropped
+2026-03-29 21:01:55 [INFO] fontTools.subset — kern dropped
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'post' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'post' table
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to load 'post'
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'post'
+2026-03-29 21:01:55 [INFO] fontTools.subset — post pruned
+2026-03-29 21:01:55 [INFO] fontTools.subset — GPOS dropped
+2026-03-29 21:01:55 [INFO] fontTools.subset — GSUB dropped
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'glyf' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'glyf' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'loca' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'loca' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'head' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'head' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'cmap' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'cmap' table
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.008s to load 'glyf'
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'glyf'
+2026-03-29 21:01:55 [INFO] fontTools.subset — glyf pruned
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.001s to close glyph list over 'cmap'
+2026-03-29 21:01:55 [INFO] fontTools.subset — Added gid0 to subset
+2026-03-29 21:01:55 [INFO] fontTools.subset — Closing glyph list over 'glyf': 73 glyphs before
+2026-03-29 21:01:55 [INFO] fontTools.subset — Glyph names: ['.notdef', 'A', 'B', 'C', 'G', 'I', 'R', 'a', 'colon', 'comma', 'e', 'eight', 'emdash', 'f', 'guillemotleft', 'guillemotright', 'hyphen', 'i', 'l', 'n', 'nine', 'o', 'one', 'p', 'period', 'r', 'semicolon', 'six', 'space', 't', 'three', 'two', 'u', 'uni0411', 'uni0412', 'uni0413', 'uni0415', 'uni0418', 'uni041B', 'uni041E', 'uni041F', 'uni0421', 'uni0422', 'uni0430', 'uni0431', 'uni0432', 'uni0433', 'uni0434', 'uni0435', 'uni0436', 'uni0437', 'uni0438', 'uni0439', 'uni043A', 'uni043B', 'uni043C', 'uni043D', 'uni043E', 'uni043F', 'uni0440', 'uni0441', 'uni0442', 'uni0443', 'uni0444', 'uni0445', 'uni0446', 'uni0447', 'uni044B', 'uni044C', 'uni044E', 'uni044F', 'uni0451', 'zero']
+2026-03-29 21:01:55 [INFO] fontTools.subset — Glyph IDs:   [0, 3, 15, 16, 17, 19, 20, 21, 22, 25, 27, 28, 29, 30, 36, 37, 38, 42, 44, 53, 68, 72, 73, 76, 79, 81, 82, 83, 85, 87, 88, 170, 171, 179, 488, 489, 490, 492, 495, 498, 501, 502, 504, 505, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 542, 546, 547, 549, 550, 551]
+2026-03-29 21:01:55 [INFO] fontTools.subset — Closed glyph list over 'glyf': 84 glyphs after
+2026-03-29 21:01:55 [INFO] fontTools.subset — Glyph names: ['.notdef', 'A', 'B', 'C', 'E', 'G', 'Gamma', 'I', 'O', 'Pi', 'R', 'T', 'a', 'c', 'colon', 'comma', 'dieresis', 'e', 'eight', 'emdash', 'f', 'glyph01997', 'guillemotleft', 'guillemotright', 'hyphen', 'i', 'kgreenlandic', 'l', 'n', 'nine', 'o', 'one', 'p', 'period', 'r', 'semicolon', 'six', 'space', 't', 'three', 'two', 'u', 'uni0411', 'uni0412', 'uni0413', 'uni0415', 'uni0418', 'uni041B', 'uni041E', 'uni041F', 'uni0421', 'uni0422', 'uni0430', 'uni0431', 'uni0432', 'uni0433', 'uni0434', 'uni0435', 'uni0436', 'uni0437', 'uni0438', 'uni0439', 'uni043A', 'uni043B', 'uni043C', 'uni043D', 'uni043E', 'uni043F', 'uni0440', 'uni0441', 'uni0442', 'uni0443', 'uni0444', 'uni0445', 'uni0446', 'uni0447', 'uni044B', 'uni044C', 'uni044E', 'uni044F', 'uni0451', 'x', 'y', 'zero']
+2026-03-29 21:01:55 [INFO] fontTools.subset — Glyph IDs:   [0, 3, 15, 16, 17, 19, 20, 21, 22, 25, 27, 28, 29, 30, 36, 37, 38, 40, 42, 44, 50, 53, 55, 68, 70, 72, 73, 76, 79, 81, 82, 83, 85, 87, 88, 91, 92, 143, 170, 171, 179, 300, 359, 437, 488, 489, 490, 492, 495, 498, 501, 502, 504, 505, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 542, 546, 547, 549, 550, 551, 1997]
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.001s to close glyph list over 'glyf'
+2026-03-29 21:01:55 [INFO] fontTools.subset — Retaining 84 glyphs
+2026-03-29 21:01:55 [INFO] fontTools.subset — head subsetting not needed
+2026-03-29 21:01:55 [INFO] fontTools.subset — hhea subsetting not needed
+2026-03-29 21:01:55 [INFO] fontTools.subset — maxp subsetting not needed
+2026-03-29 21:01:55 [INFO] fontTools.subset — OS/2 subsetting not needed
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'hmtx' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'hmtx' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'hhea' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'hhea' table
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.001s to subset 'hmtx'
+2026-03-29 21:01:55 [INFO] fontTools.subset — hmtx subsetted
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to subset 'cmap'
+2026-03-29 21:01:55 [INFO] fontTools.subset — cmap subsetted
+2026-03-29 21:01:55 [INFO] fontTools.subset — loca subsetting not needed
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to subset 'post'
+2026-03-29 21:01:55 [INFO] fontTools.subset — post subsetted
+2026-03-29 21:01:55 [INFO] fontTools.subset — gasp subsetting not needed
+2026-03-29 21:01:55 [INFO] fontTools.subset — MERG NOT subset; don't know how to subset
+2026-03-29 21:01:55 [INFO] fontTools.subset — meta NOT subset; don't know how to subset
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'GDEF' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'GDEF' table
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.001s to subset 'GDEF'
+2026-03-29 21:01:55 [INFO] fontTools.subset — GDEF subsetted
+2026-03-29 21:01:55 [INFO] fontTools.subset — name subsetting not needed
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.001s to subset 'glyf'
+2026-03-29 21:01:55 [INFO] fontTools.subset — glyf subsetted
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to subset GlyphOrder
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'head'
+2026-03-29 21:01:55 [INFO] fontTools.subset — head pruned
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'OS/2' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'OS/2' table
+2026-03-29 21:01:55 [INFO] fontTools.subset — OS/2 Unicode ranges pruned: [0, 1, 9, 31]
+2026-03-29 21:01:55 [INFO] fontTools.subset — OS/2 CodePage ranges pruned: [2]
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'glyf'
+2026-03-29 21:01:55 [INFO] fontTools.subset — glyf pruned
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'GDEF'
+2026-03-29 21:01:55 [INFO] fontTools.subset — GDEF pruned
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'name' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'name' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'gasp' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'gasp' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'MERG' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'MERG' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'meta' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'meta' table
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.001s to prune 'name'
+2026-03-29 21:01:55 [INFO] fontTools.subset — name pruned
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'glyf' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'glyf' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'maxp' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'maxp' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'loca' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'loca' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'head' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'head' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'hmtx' table
+2026-03-29 21:01:55 [DEBUG] httpcore.connection — close.started
+2026-03-29 21:01:55 [DEBUG] httpcore.connection — close.complete
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'hmtx' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'hhea' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'hhea' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'OS/2' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'OS/2' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'cmap' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'cmap' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'name' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'name' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'post' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'post' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'gasp' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'gasp' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'GDEF' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'GDEF' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'MERG' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'MERG' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'meta' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'meta' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'maxp' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'maxp' table
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to load 'maxp'
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'maxp'
+2026-03-29 21:01:55 [INFO] fontTools.subset — maxp pruned
+2026-03-29 21:01:55 [INFO] fontTools.subset — LTSH dropped
+2026-03-29 21:01:55 [INFO] fontTools.subset — VDMX dropped
+2026-03-29 21:01:55 [INFO] fontTools.subset — hdmx dropped
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'cmap' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'cmap' table
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to load 'cmap'
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'cmap'
+2026-03-29 21:01:55 [INFO] fontTools.subset — cmap pruned
+2026-03-29 21:01:55 [INFO] fontTools.subset — fpgm dropped
+2026-03-29 21:01:55 [INFO] fontTools.subset — prep dropped
+2026-03-29 21:01:55 [INFO] fontTools.subset — cvt  dropped
+2026-03-29 21:01:55 [INFO] fontTools.subset — kern dropped
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'post' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'post' table
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to load 'post'
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'post'
+2026-03-29 21:01:55 [INFO] fontTools.subset — post pruned
+2026-03-29 21:01:55 [INFO] fontTools.subset — GPOS dropped
+2026-03-29 21:01:55 [INFO] fontTools.subset — GSUB dropped
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'glyf' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'glyf' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'loca' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'loca' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'head' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'head' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'cmap' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'cmap' table
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.005s to load 'glyf'
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'glyf'
+2026-03-29 21:01:55 [INFO] fontTools.subset — glyf pruned
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.001s to close glyph list over 'cmap'
+2026-03-29 21:01:55 [INFO] fontTools.subset — Added gid0 to subset
+2026-03-29 21:01:55 [INFO] fontTools.subset — Closing glyph list over 'glyf': 40 glyphs before
+2026-03-29 21:01:55 [INFO] fontTools.subset — Glyph names: ['.notdef', 'A', 'I', 'K', 'T', 'U', 'a', 'b', 'c', 'colon', 'comma', 'd', 'e', 'f', 'g', 'h', 'i', 'k', 'l', 'm', 'n', 'o', 'p', 'period', 'quotesingle', 'r', 's', 'space', 't', 'u', 'uni041F', 'uni043C', 'uni043E', 'uni043F', 'uni0440', 'uni0442', 'v', 'w', 'y', 'z']
+2026-03-29 21:01:55 [INFO] fontTools.subset — Glyph IDs:   [0, 3, 10, 15, 17, 29, 36, 44, 46, 55, 56, 68, 69, 70, 71, 72, 73, 74, 75, 76, 78, 79, 80, 81, 82, 83, 85, 86, 87, 88, 89, 90, 92, 93, 502, 531, 533, 534, 535, 537]
+2026-03-29 21:01:55 [INFO] fontTools.subset — Closed glyph list over 'glyf': 40 glyphs after
+2026-03-29 21:01:55 [INFO] fontTools.subset — Glyph names: ['.notdef', 'A', 'I', 'K', 'T', 'U', 'a', 'b', 'c', 'colon', 'comma', 'd', 'e', 'f', 'g', 'h', 'i', 'k', 'l', 'm', 'n', 'o', 'p', 'period', 'quotesingle', 'r', 's', 'space', 't', 'u', 'uni041F', 'uni043C', 'uni043E', 'uni043F', 'uni0440', 'uni0442', 'v', 'w', 'y', 'z']
+2026-03-29 21:01:55 [INFO] fontTools.subset — Glyph IDs:   [0, 3, 10, 15, 17, 29, 36, 44, 46, 55, 56, 68, 69, 70, 71, 72, 73, 74, 75, 76, 78, 79, 80, 81, 82, 83, 85, 86, 87, 88, 89, 90, 92, 93, 502, 531, 533, 534, 535, 537]
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.001s to close glyph list over 'glyf'
+2026-03-29 21:01:55 [INFO] fontTools.subset — Retaining 40 glyphs
+2026-03-29 21:01:55 [INFO] fontTools.subset — head subsetting not needed
+2026-03-29 21:01:55 [INFO] fontTools.subset — hhea subsetting not needed
+2026-03-29 21:01:55 [INFO] fontTools.subset — maxp subsetting not needed
+2026-03-29 21:01:55 [INFO] fontTools.subset — OS/2 subsetting not needed
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'hmtx' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'hmtx' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'hhea' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'hhea' table
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.001s to subset 'hmtx'
+2026-03-29 21:01:55 [INFO] fontTools.subset — hmtx subsetted
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to subset 'cmap'
+2026-03-29 21:01:55 [INFO] fontTools.subset — cmap subsetted
+2026-03-29 21:01:55 [INFO] fontTools.subset — loca subsetting not needed
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to subset 'post'
+2026-03-29 21:01:55 [INFO] fontTools.subset — post subsetted
+2026-03-29 21:01:55 [INFO] fontTools.subset — gasp subsetting not needed
+2026-03-29 21:01:55 [INFO] fontTools.subset — MERG NOT subset; don't know how to subset
+2026-03-29 21:01:55 [INFO] fontTools.subset — meta NOT subset; don't know how to subset
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'GDEF' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'GDEF' table
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.001s to subset 'GDEF'
+2026-03-29 21:01:55 [INFO] fontTools.subset — GDEF subsetted
+2026-03-29 21:01:55 [INFO] fontTools.subset — name subsetting not needed
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to subset 'glyf'
+2026-03-29 21:01:55 [INFO] fontTools.subset — glyf subsetted
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to subset GlyphOrder
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'head'
+2026-03-29 21:01:55 [INFO] fontTools.subset — head pruned
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'OS/2' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'OS/2' table
+2026-03-29 21:01:55 [INFO] fontTools.subset — OS/2 Unicode ranges pruned: [0, 9]
+2026-03-29 21:01:55 [INFO] fontTools.subset — OS/2 CodePage ranges pruned: [0]
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'glyf'
+2026-03-29 21:01:55 [INFO] fontTools.subset — glyf pruned
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.000s to prune 'GDEF'
+2026-03-29 21:01:55 [INFO] fontTools.subset — GDEF pruned
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'name' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'name' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'gasp' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'gasp' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'MERG' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'MERG' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Reading 'meta' table from disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Decompiling 'meta' table
+2026-03-29 21:01:55 [DEBUG] fontTools.subset.timer — Took 0.001s to prune 'name'
+2026-03-29 21:01:55 [INFO] fontTools.subset — name pruned
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'glyf' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'glyf' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'maxp' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'maxp' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'loca' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'loca' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'head' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'head' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'hmtx' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'hmtx' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'hhea' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'hhea' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'OS/2' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'OS/2' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'cmap' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'cmap' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'name' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'name' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'post' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'post' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'gasp' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'gasp' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'GDEF' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'GDEF' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'MERG' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'MERG' table to disk
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Compiling 'meta' table
+2026-03-29 21:01:55 [DEBUG] fontTools.ttLib.ttFont — Writing 'meta' table to disk
+2026-03-29 21:01:55 [DEBUG] PIL.PngImagePlugin — STREAM b'IHDR' 16 13
+2026-03-29 21:01:55 [DEBUG] PIL.PngImagePlugin — STREAM b'caBX' 41 14088
+2026-03-29 21:01:55 [DEBUG] PIL.PngImagePlugin — b'caBX' 41 14088 (unknown)
+2026-03-29 21:01:55 [DEBUG] PIL.PngImagePlugin — STREAM b'IDAT' 14141 65536
+2026-03-29 21:01:55 [INFO] pdf_generator — PDF сохранён: D:\Ai_autogeneration\reports\design_report_2026-03-29_21-01.pdf (1205.0 КБ)
+2026-03-29 21:01:55 [INFO] main — Дизайн-отчёт успешно создан: D:\Ai_autogeneration\reports\design_report_2026-03-29_21-01.pdf

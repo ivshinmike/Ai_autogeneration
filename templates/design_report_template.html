@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Отчёт по заказу дизайна сайта</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #1e293b;
+            font-size: 14px;
+            line-height: 1.6;
+            background: #fff;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            color: #fff;
+            padding: 28px 32px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .header .subtitle {
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        .card {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+            background: #f8fafc;
+        }
+
+        .card-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #8b5cf6;
+            margin-bottom: 8px;
+        }
+
+        .card-value {
+            font-size: 15px;
+            color: #1e293b;
+        }
+
+        .items-list {
+            list-style: none;
+            padding: 0;
+            counter-reset: item;
+        }
+
+        .items-list li {
+            position: relative;
+            padding: 8px 0 8px 32px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        .items-list li:last-child {
+            border-bottom: none;
+        }
+
+        .items-list li::before {
+            counter-increment: item;
+            content: counter(item);
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 22px;
+            height: 22px;
+            background: #8b5cf6;
+            color: #fff;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 22px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .design-preview {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+            background: #f8fafc;
+            text-align: center;
+        }
+
+        .design-preview img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .prompt-box {
+            margin-top: 12px;
+            padding: 12px 16px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #64748b;
+            font-style: italic;
+            text-align: left;
+        }
+
+        .footer {
+            margin-top: 32px;
+            text-align: center;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Отчёт по заказу дизайна сайта</h1>
+        <div class="subtitle">Сформирован: {{ generated_at }}</div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Клиент</div>
+        <div class="card-value">{{ client_name }}</div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Тип проекта</div>
+        <div class="card-value">{{ project_type }}</div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Стилевые предпочтения</div>
+        <div class="card-value">{{ style_preferences }}</div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Основные страницы / разделы</div>
+        <ul class="items-list">
+            {% for page in key_pages.split(';') %}
+                {% if page.strip() %}
+                    <li>{{ page.strip() }}</li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Функциональные требования</div>
+        <ul class="items-list">
+            {% for req in functional_requirements.split(';') %}
+                {% if req.strip() %}
+                    <li>{{ req.strip() }}</li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Сроки и бюджет</div>
+        <div class="card-value">{{ deadlines_and_cost }}</div>
+    </div>
+
+    <div class="design-preview">
+        <div class="card-title">Концепт дизайна (сгенерирован ИИ)</div>
+        {% if image_data_uri %}
+            <img src="{{ image_data_uri }}" alt="Концепт дизайна сайта">
+        {% else %}
+            <div class="card-value" style="color: #94a3b8;">Изображение не сгенерировано</div>
+        {% endif %}
+        <div class="prompt-box">Промпт: {{ image_prompt }}</div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Следующие шаги</div>
+        <ul class="items-list">
+            {% for step in next_steps.split(';') %}
+                {% if step.strip() %}
+                    <li>{{ step.strip() }}</li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="footer">
+        AI Client Report Generator &mdash; дизайн-отчёт
+    </div>
+
+</body>
+</html>
